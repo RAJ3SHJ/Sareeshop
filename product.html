@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Detail – Go Women</title>
+  <meta name="description" content="View detailed information, gallery and buy premium handwoven sarees at Go Women. Authentic Indian sarees with free shipping above ₹999.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--ivory); }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+    /* Product Layout */
+    .product-page { padding: 48px 40px 80px; max-width: 1280px; margin: 0 auto; }
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Gallery */
+    .product-gallery {}
+    .gallery-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      aspect-ratio: 3/4;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-main:hover img { transform: scale(1.06); }
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .thumb {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1;
+      border: 3px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .thumb.active { border-color: var(--gold); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb:hover { border-color: var(--crimson); }
+
+    /* Product Info */
+    .product-info {}
+    .product-info .product-type { font-size: 0.8rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+    .product-info h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--charcoal); margin-bottom: 12px; line-height: 1.2; }
+    .product-sku { font-size: 0.78rem; color: var(--text-light); margin-bottom: 16px; }
+    .product-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--ivory-dark);
+    }
+    .product-rating-row .stars { font-size: 1.1rem; color: var(--gold); }
+    .rating-score { font-weight: 700; color: var(--charcoal); }
+    .review-link { color: var(--crimson); font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+    .product-price-section { margin-bottom: 24px; }
+    .price-row { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+    .price-big { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--crimson); font-weight: 700; }
+    .price-was { font-size: 1rem; color: var(--text-light); text-decoration: line-through; }
+    .price-save-badge {
+      background: linear-gradient(135deg, #E65100, #FF6F00);
+      color: var(--white);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .gst-note { font-size: 0.78rem; color: var(--text-light); }
+    .blouse-note {
+      background: #F1F8E9;
+      border: 1px solid #AED581;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: #33691E;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Options */
+    .option-group { margin-bottom: 22px; }
+    .option-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .option-label a { color: var(--crimson); font-weight: 400; text-transform: none; font-size: 0.8rem; letter-spacing: 0; }
+    .size-options { display: flex; gap: 10px; }
+    .size-btn {
+      padding: 10px 18px;
+      border: 2px solid var(--ivory-dark);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      background: var(--white);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .size-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+    .size-btn.active { border-color: var(--crimson); background: var(--crimson); color: var(--white); }
+
+    /* Quantity */
+    .qty-row { display: flex; align-items: center; gap: 14px; }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--ivory-dark);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 40px;
+      height: 44px;
+      background: var(--ivory);
+      font-size: 1.2rem;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .qty-btn:hover { background: var(--crimson); color: var(--white); }
+    .qty-display {
+      width: 54px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      border-left: 2px solid var(--ivory-dark);
+      border-right: 2px solid var(--ivory-dark);
+      padding: 10px;
+    }
+
+    /* CTA */
+    .product-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn-add-cart {
+      flex: 2;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-light));
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-crimson);
+      cursor: pointer;
+    }
+    .btn-add-cart:hover { transform: translateY(-3px); box-shadow: 0 16px 45px rgba(139,0,0,0.4); }
+    .btn-buy-now {
+      flex: 1;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--charcoal);
+      border-radius: var(--radius-xl);
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .btn-buy-now:hover { transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+    .btn-wishlist-lg {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--ivory-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: var(--transition-fast);
+      background: var(--white);
+      cursor: pointer;
+    }
+    .btn-wishlist-lg:hover, .btn-wishlist-lg.active { border-color: var(--crimson); background: #FFF0F0; }
+
+    /* Trust Badges */
+    .trust-badges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .trust-badge {
+      text-align: center;
+      padding: 14px 8px;
+      background: var(--ivory);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ivory-dark);
+    }
+    .trust-badge .icon { font-size: 1.4rem; margin-bottom: 4px; }
+    .trust-badge p { font-size: 0.72rem; color: var(--text-mid); font-weight: 700; }
+
+    /* Accordion */
+    .accordion { border: 1px solid var(--ivory-dark); border-radius: var(--radius-md); overflow: hidden; }
+    .accordion-item { border-bottom: 1px solid var(--ivory-dark); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: var(--white);
+      transition: background 0.2s;
+    }
+    .accordion-header:hover { background: var(--ivory); }
+    .accordion-header .icon { font-size: 1.1rem; transition: transform 0.3s; }
+    .accordion-header.open .icon { transform: rotate(45deg); }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      background: var(--ivory);
+      padding: 0 20px;
+    }
+    .accordion-body.open { max-height: 400px; padding: 16px 20px; }
+    .accordion-body p, .accordion-body li {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .accordion-body ul { padding-left: 16px; }
+    .accordion-body ul li { list-style: disc; margin-bottom: 4px; }
+
+    /* Related */
+    .related-section { padding: 60px 40px 80px; max-width: 1280px; margin: 0 auto; }
+    .related-section .section-title { font-size: 1.8rem; margin-bottom: 32px; }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    @media (max-width: 1024px) { .product-layout { grid-template-columns: 1fr; gap: 36px; } .related-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .product-page, .related-section { padding: 24px 20px 60px; } .trust-badges { grid-template-columns: repeat(3,1fr); } .product-cta { flex-wrap: wrap; } .btn-add-cart, .btn-buy-now { flex: 100%; } }
+    @media (max-width: 480px) { .related-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 <span>Free Shipping</span> above ₹999 &nbsp;|&nbsp; 🎁 <span>GOWOMEN10</span> – 10% off
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Go Women Logo">
+      <div class="brand-name">Go <span>Women</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">🛒 Cart <span class="cart-badge">0</span></a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <ol class="breadcrumb-list" id="breadcrumb-list">
+      <li><a href="index.html">Home</a></li>
+      <li class="sep">›</li>
+      <li><a href="collections.html">Collections</a></li>
+      <li class="sep">›</li>
+      <li id="bc-name">Loading...</li>
+    </ol>
+  </div>
+
+  <!-- Product Page -->
+  <div class="product-page">
+    <div class="product-layout">
+
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <img src="" alt="" id="main-img">
+        </div>
+        <div class="gallery-thumbs" id="thumb-strip"></div>
+      </div>
+
+      <!-- Info -->
+      <div class="product-info">
+        <div class="product-type" id="p-type">Loading...</div>
+        <h1 id="p-name">Loading product...</h1>
+        <p class="product-sku" id="p-sku">SKU: GW-001</p>
+
+        <div class="product-rating-row">
+          <span class="stars" id="p-stars">★★★★★</span>
+          <span class="rating-score" id="p-score">4.8</span>
+          <span class="review-link" id="p-reviews">(124 reviews)</span>
+        </div>
+
+        <div class="product-price-section">
+          <div class="price-row">
+            <span class="price-big" id="p-price">₹0</span>
+            <span class="price-was" id="p-mrp">₹0</span>
+            <span class="price-save-badge" id="p-discount">0% off</span>
+          </div>
+          <p class="gst-note">Inclusive of all taxes. Free shipping above ₹999.</p>
+        </div>
+
+        <div class="blouse-note">✅ Blouse piece included (unstitched, 0.8m)</div>
+
+        <!-- Size -->
+        <div class="option-group">
+          <div class="option-label">Saree Length <a href="#">📏 Size Guide</a></div>
+          <div class="size-options">
+            <button class="size-btn active" onclick="selectSize(this)">5.5m</button>
+            <button class="size-btn" onclick="selectSize(this)">6m</button>
+            <button class="size-btn" onclick="selectSize(this)">6.5m</button>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="option-group">
+          <div class="option-label">Quantity</div>
+          <div class="qty-row">
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <input class="qty-display" id="qty-input" type="number" value="1" min="1" max="10" readonly>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <span style="font-size:0.8rem;color:var(--text-light);">Only 4 left in stock!</span>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="product-cta">
+          <button class="btn-add-cart" id="add-cart-btn" onclick="addProductToCart()">🛒 Add to Cart</button>
+          <button class="btn-buy-now" onclick="buyNow()">⚡ Buy Now</button>
+          <button class="btn-wishlist-lg wishlist-btn" id="wishlist-btn" title="Add to Wishlist" onclick="toggleProductWishlist()">🤍</button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+          <div class="trust-badge"><div class="icon">🔒</div><p>Secure<br>Payment</p></div>
+          <div class="trust-badge"><div class="icon">🚚</div><p>Free<br>Shipping</p></div>
+          <div class="trust-badge"><div class="icon">🔄</div><p>7-Day<br>Returns</p></div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="accordion">
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              📋 Product Details <span class="icon">+</span>
+            </div>
+            <div class="accordion-body" id="p-details">
+              <ul>
+                <li><strong>Fabric:</strong> <span id="acc-fabric">—</span></li>
+                <li><strong>Occasion:</strong> <span id="acc-occasion">—</span></li>
+                <li><strong>Work:</strong> Zari Weaving / Embroidery</li>
+                <li><strong>Saree Length:</strong> 5.5m (with blouse piece 6.3m)</li>
+                <li><strong>Blouse:</strong> 0.8m unstitched blouse piece included</li>
+                <li><strong>Width:</strong> 44–47 inches</li>
+                <li><strong>Origin:</strong> Handwoven in India</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              🧺 Care Instructions <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+              <ul>
+                <li>Dry clean only for silk sarees</li>
+                <li>Gentle machine wash (cold) for cotton/georgette</li>
+                <li>Do not wring or tumble dry</li>
+                <li>Store in the muslin cloth provided</li>
+                <li>Keep away from direct sunlight for extended periods</li>
+                <li>Iron on low heat on the reverse side</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+              🚚 Shipping & Returns <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+              <p>✅ Free shipping on orders above ₹999 across India.</p><br>
+              <p>📦 Standard delivery: 4–7 business days. Express: 2–3 days.</p><br>
+              <p>🔄 Easy 7-day returns. Item must be unused, unwashed, and in original packaging. Contact hello@gowomen.in to initiate a return.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <div class="related-section">
+    <h2 class="section-title">You May Also <span style="color:var(--crimson)">Like</span></h2>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="padding:24px 40px;">
+      <p>© 2025 <span>Go Women</span>. All rights reserved. Made with ❤️ in India.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    let currentProduct = null;
+    let qty = 1;
+
+    function loadProduct() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'p01';
+      currentProduct = products.find(p => p.id === id) || products[0];
+      const p = currentProduct;
+
+      document.title = `${p.name} – Go Women`;
+      document.getElementById('bc-name').textContent = p.name;
+      document.getElementById('p-type').textContent = `${p.type} · ${p.fabric}`;
+      document.getElementById('p-name').textContent = p.name;
+      document.getElementById('p-sku').textContent = `SKU: GW-${p.id.toUpperCase()}`;
+      document.getElementById('p-stars').textContent = '★'.repeat(Math.floor(p.rating));
+      document.getElementById('p-score').textContent = p.rating;
+      document.getElementById('p-reviews').textContent = `(${p.reviews} reviews)`;
+      document.getElementById('p-price').textContent = `₹${p.price.toLocaleString('en-IN')}`;
+      document.getElementById('p-mrp').textContent = `₹${p.mrp.toLocaleString('en-IN')}`;
+      const disc = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      document.getElementById('p-discount').textContent = `${disc}% off`;
+      document.getElementById('acc-fabric').textContent = p.fabric;
+      document.getElementById('acc-occasion').textContent = p.occasion;
+
+      // Gallery
+      document.getElementById('main-img').src = p.image;
+      document.getElementById('main-img').alt = p.name;
+      const thumbs = [p.image, p.image, p.image, p.image];
+      document.getElementById('thumb-strip').innerHTML = thumbs.map((img, i) =>
+        `<div class="thumb ${i===0?'active':''}" onclick="setMainImg(this, '${img}')"><img src="${img}" alt="View ${i+1}"></div>`
+      ).join('');
+
+      // Wishlist
+      const wl = JSON.parse(localStorage.getItem('gowomen_wishlist') || '[]');
+      const wBtn = document.getElementById('wishlist-btn');
+      if (wl.includes(p.id)) { wBtn.innerHTML = '❤️'; wBtn.classList.add('active'); }
+
+      // Related
+      const related = products.filter(r => r.id !== p.id && (r.type === p.type || r.occasion === p.occasion)).slice(0, 4);
+      document.getElementById('related-grid').innerHTML = related.map(r => productCardHTML(r)).join('');
+      initWishlistBtns();
+    }
+
+    function setMainImg(thumb, src) {
+      document.getElementById('main-img').src = src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, Math.min(10, qty + delta));
+      document.getElementById('qty-input').value = qty;
+    }
+
+    function addProductToCart() {
+      const p = currentProduct;
+      if (!p) return;
+      addToCart(p.id, p.name, p.price, p.image, p.type);
+    }
+
+    function buyNow() {
+      addProductToCart();
+      window.location.href = 'cart.html';
+    }
+
+    function toggleProductWishlist() {
+      const p = currentProduct;
+      const btn = document.getElementById('wishlist-btn');
+      toggleWishlist(p.id, p.name, btn);
+    }
+
+    function toggleAccordion(header) {
+      const body = header.nextElementSibling;
+      const icon = header.querySelector('.icon');
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+      document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('open'));
+      if (!isOpen) { body.classList.add('open'); header.classList.add('open'); }
+    }
+
+    loadProduct();
+  </script>
+</body>
+</html>

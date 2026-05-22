@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections – Go Women | All Sarees</title>
+  <meta name="description" content="Browse 20+ premium handwoven sarees at Go Women. Filter by type (Banarasi, Kanjivaram, Chanderi), occasion, price, color and fabric. Free shipping above ₹999.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+    .collections-page { background: var(--ivory); min-height: 100vh; }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-mid) 100%);
+      padding: 60px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23D4A843' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .page-header-content { position: relative; z-index: 1; }
+    .page-header .script { font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: var(--gold-light); display: block; margin-bottom: 10px; }
+    .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); color: var(--white); margin-bottom: 12px; }
+    .page-header h1 span { color: var(--gold); }
+    .page-header p { color: rgba(255,255,255,0.65); font-size: 0.95rem; }
+
+    /* Layout */
+    .collections-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      padding: 40px 40px 80px;
+      max-width: 1280px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .filter-sidebar {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--ivory-dark);
+      position: sticky;
+      top: 96px;
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ivory-dark);
+    }
+    .sidebar-header h3 {
+      font-size: 1.1rem;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .clear-filters {
+      background: none;
+      color: var(--crimson);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      transition: var(--transition-fast);
+    }
+    .clear-filters:hover { color: var(--gold); }
+    .filter-group { margin-bottom: 26px; }
+    .filter-group-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--charcoal);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+    .filter-options { display: flex; flex-direction: column; gap: 10px; }
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      transition: var(--transition-fast);
+    }
+    .filter-option:hover { color: var(--crimson); }
+    .filter-option input[type=checkbox] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+    .filter-option span.count {
+      margin-left: auto;
+      background: var(--ivory-dark);
+      border-radius: 10px;
+      padding: 1px 8px;
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+    .color-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+    .color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .color-dot:hover, .color-dot.active { border-color: var(--charcoal); transform: scale(1.15); }
+    .price-range { width: 100%; }
+    .price-range input[type=range] {
+      width: 100%;
+      accent-color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .price-range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      font-weight: 700;
+    }
+    .filter-divider { height: 1px; background: var(--ivory-dark); margin: 20px 0; }
+
+    /* Products Area */
+    .products-area {}
+    .products-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--ivory-dark);
+    }
+    .results-count { font-size: 0.9rem; color: var(--text-mid); }
+    .results-count strong { color: var(--charcoal); }
+    .sort-select {
+      padding: 8px 14px;
+      border: 1px solid var(--ivory-dark);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--charcoal);
+      background: var(--white);
+      cursor: pointer;
+    }
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-tag {
+      background: var(--crimson);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .filter-tag:hover { background: var(--crimson-dark); }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .no-products {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-mid);
+    }
+    .no-products h3 { font-size: 1.4rem; color: var(--charcoal); margin-bottom: 10px; }
+    .load-more-btn {
+      width: 100%;
+      margin-top: 32px;
+      padding: 16px;
+      background: var(--white);
+      border: 2px solid var(--ivory-dark);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .load-more-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+
+    @media (max-width: 1024px) {
+      .collections-layout { grid-template-columns: 240px 1fr; gap: 24px; padding: 24px 24px 60px; }
+      .collections-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .collections-layout { grid-template-columns: 1fr; padding: 20px; }
+      .filter-sidebar { position: static; display: none; }
+      .filter-sidebar.open { display: block; }
+      .collections-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .page-header { padding: 40px 20px; }
+    }
+    @media (max-width: 480px) { .collections-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  </style>
+</head>
+<body class="collections-page">
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 <span>Free Shipping</span> above ₹999 &nbsp;|&nbsp; 🎁 <span>GOWOMEN10</span> – 10% off &nbsp;|&nbsp; 🇮🇳 Pan-India Delivery
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Go Women Logo">
+      <div class="brand-name">Go <span>Women</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collections.html" class="active">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">🛒 Cart <span class="cart-badge">0</span></a>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <ol class="breadcrumb-list">
+      <li><a href="index.html">Home</a></li>
+      <li class="sep">›</li>
+      <li>Collections</li>
+    </ol>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <span class="script">Handcrafted with Love</span>
+      <h1>All <span>Sarees</span></h1>
+      <p>Discover 500+ authentic handwoven sarees from master artisans across India</p>
+    </div>
+  </div>
+
+  <!-- Collections Layout -->
+  <div class="collections-layout">
+
+    <!-- Sidebar -->
+    <aside class="filter-sidebar" id="filter-sidebar">
+      <div class="sidebar-header">
+        <h3>🎯 Filters</h3>
+        <button class="clear-filters" onclick="clearAllFilters()">Clear All</button>
+      </div>
+
+      <!-- Category -->
+      <div class="filter-group">
+        <p class="filter-group-title">Category</p>
+        <div class="filter-options" id="filter-type">
+          <label class="filter-option"><input type="checkbox" value="Banarasi" onchange="applyFilters()"> Banarasi <span class="count">6</span></label>
+          <label class="filter-option"><input type="checkbox" value="Kanjivaram" onchange="applyFilters()"> Kanjivaram <span class="count">4</span></label>
+          <label class="filter-option"><input type="checkbox" value="Chanderi" onchange="applyFilters()"> Chanderi <span class="count">4</span></label>
+          <label class="filter-option"><input type="checkbox" value="Georgette" onchange="applyFilters()"> Georgette <span class="count">4</span></label>
+          <label class="filter-option"><input type="checkbox" value="Cotton" onchange="applyFilters()"> Cotton <span class="count">3</span></label>
+          <label class="filter-option"><input type="checkbox" value="Silk" onchange="applyFilters()"> Pure Silk <span class="count">3</span></label>
+          <label class="filter-option"><input type="checkbox" value="Net" onchange="applyFilters()"> Net Sarees <span class="count">3</span></label>
+          <label class="filter-option"><input type="checkbox" value="Tussar" onchange="applyFilters()"> Tussar Silk <span class="count">3</span></label>
+        </div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <!-- Occasion -->
+      <div class="filter-group">
+        <p class="filter-group-title">Occasion</p>
+        <div class="filter-options">
+          <label class="filter-option"><input type="checkbox" value="Wedding" data-filter="occasion" onchange="applyFilters()"> Wedding <span class="count">7</span></label>
+          <label class="filter-option"><input type="checkbox" value="Party" data-filter="occasion" onchange="applyFilters()"> Party Wear <span class="count">7</span></label>
+          <label class="filter-option"><input type="checkbox" value="Festival" data-filter="occasion" onchange="applyFilters()"> Festival <span class="count">5</span></label>
+          <label class="filter-option"><input type="checkbox" value="Casual" data-filter="occasion" onchange="applyFilters()"> Casual <span class="count">4</span></label>
+          <label class="filter-option"><input type="checkbox" value="Office" data-filter="occasion" onchange="applyFilters()"> Office Wear <span class="count">2</span></label>
+        </div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <p class="filter-group-title">Price Range</p>
+        <div class="price-range">
+          <input type="range" id="max-price" min="500" max="20000" value="20000" step="500" oninput="updatePrice(this)">
+          <div class="price-range-labels">
+            <span>₹500</span>
+            <span id="price-display">Up to ₹20,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <!-- Color -->
+      <div class="filter-group">
+        <p class="filter-group-title">Color</p>
+        <div class="color-filters" id="color-filter">
+          <div class="color-dot" style="background:#8B0000;" title="Red" data-color="red" onclick="toggleColorFilter(this, 'red')"></div>
+          <div class="color-dot" style="background:#1A237E;" title="Blue" data-color="blue" onclick="toggleColorFilter(this, 'blue')"></div>
+          <div class="color-dot" style="background:#1B5E20;" title="Green" data-color="green" onclick="toggleColorFilter(this, 'green')"></div>
+          <div class="color-dot" style="background:#F8BBD9;" title="Pink" data-color="pink" onclick="toggleColorFilter(this, 'pink')"></div>
+          <div class="color-dot" style="background:#FFD600;" title="Yellow/Gold" data-color="gold" onclick="toggleColorFilter(this, 'gold')"></div>
+          <div class="color-dot" style="background:#4A148C;" title="Purple" data-color="purple" onclick="toggleColorFilter(this, 'purple')"></div>
+          <div class="color-dot" style="background:#004D40;" title="Teal" data-color="teal" onclick="toggleColorFilter(this, 'teal')"></div>
+          <div class="color-dot" style="background:#212121;" title="Black" data-color="black" onclick="toggleColorFilter(this, 'black')"></div>
+          <div class="color-dot" style="background:#FF6F00;" title="Orange" data-color="orange" onclick="toggleColorFilter(this, 'orange')"></div>
+          <div class="color-dot" style="background:#EFEBE9;" title="Beige/Ivory" data-color="beige" onclick="toggleColorFilter(this, 'beige')" style="border:2px solid #ccc;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products Area -->
+    <div class="products-area">
+      <div class="products-toolbar">
+        <p class="results-count">Showing <strong id="result-count">0</strong> sarees</p>
+        <select class="sort-select" id="sort-select" onchange="applyFilters()">
+          <option value="default">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest First</option>
+        </select>
+      </div>
+
+      <div class="active-filters" id="active-filters"></div>
+
+      <div class="collections-grid" id="products-grid"></div>
+
+      <button class="load-more-btn" id="load-more-btn" onclick="loadMore()" style="display:none;">Load More Sarees ↓</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-bottom" style="padding:24px 40px;">
+      <p>© 2025 <span>Go Women</span>. All rights reserved. Made with ❤️ in India.</p>
+      <div class="payment-icons">
+        <span class="payment-icon">UPI</span>
+        <span class="payment-icon">Cards</span>
+        <span class="payment-icon">COD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    let activeColors = [];
+    let maxPrice = 20000;
+    let visibleCount = 12;
+    let filteredProducts = [...products];
+
+    function updatePrice(el) {
+      maxPrice = parseInt(el.value);
+      document.getElementById('price-display').textContent = `Up to ₹${maxPrice.toLocaleString('en-IN')}`;
+      applyFilters();
+    }
+
+    function toggleColorFilter(dot, color) {
+      dot.classList.toggle('active');
+      const idx = activeColors.indexOf(color);
+      if (idx === -1) activeColors.push(color);
+      else activeColors.splice(idx, 1);
+      applyFilters();
+    }
+
+    function getChecked(containerId) {
+      return [...document.querySelectorAll(`#${containerId} input:checked`)].map(i => i.value);
+    }
+    function getCheckedOccasion() {
+      return [...document.querySelectorAll('[data-filter="occasion"]:checked')].map(i => i.value);
+    }
+
+    function applyFilters() {
+      visibleCount = 12;
+      const types = getChecked('filter-type');
+      const occasions = getCheckedOccasion();
+      const sort = document.getElementById('sort-select').value;
+
+      filteredProducts = products.filter(p => {
+        const typeMatch = types.length === 0 || types.includes(p.type);
+        const occMatch = occasions.length === 0 || occasions.includes(p.occasion);
+        const colorMatch = activeColors.length === 0 || activeColors.includes(p.color);
+        const priceMatch = p.price <= maxPrice;
+        return typeMatch && occMatch && colorMatch && priceMatch;
+      });
+
+      if (sort === 'price-low') filteredProducts.sort((a,b) => a.price - b.price);
+      else if (sort === 'price-high') filteredProducts.sort((a,b) => b.price - a.price);
+      else if (sort === 'rating') filteredProducts.sort((a,b) => b.rating - a.rating);
+      else if (sort === 'newest') filteredProducts.sort((a,b) => (b.badge === 'new' ? 1 : 0) - (a.badge === 'new' ? 1 : 0));
+
+      renderProducts();
+      updateActiveFilterTags(types, occasions);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const visible = filteredProducts.slice(0, visibleCount);
+      document.getElementById('result-count').textContent = filteredProducts.length;
+
+      if (visible.length === 0) {
+        grid.innerHTML = `<div class="no-products"><h3>No sarees found</h3><p>Try adjusting your filters</p><br><button class="btn-primary" onclick="clearAllFilters()">Clear All Filters</button></div>`;
+      } else {
+        grid.innerHTML = visible.map(p => productCardHTML(p)).join('');
+        initWishlistBtns();
+        initScrollReveal();
+      }
+
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      loadMoreBtn.style.display = filteredProducts.length > visibleCount ? 'block' : 'none';
+    }
+
+    function loadMore() {
+      visibleCount += 6;
+      renderProducts();
+    }
+
+    function updateActiveFilterTags(types, occasions) {
+      const container = document.getElementById('active-filters');
+      const tags = [
+        ...types.map(t => ({ label: t, clear: () => { document.querySelector(`#filter-type input[value="${t}"]`).checked = false; applyFilters(); } })),
+        ...occasions.map(o => ({ label: o, clear: () => { document.querySelector(`[data-filter="occasion"][value="${o}"]`).checked = false; applyFilters(); } })),
+        ...activeColors.map(c => ({ label: c, clear: () => { activeColors = activeColors.filter(x => x !== c); document.querySelector(`[data-color="${c}"]`).classList.remove('active'); applyFilters(); } })),
+      ];
+      container.innerHTML = tags.map((t, i) =>
+        `<span class="filter-tag" onclick="filterTagClicked(${i})">${t.label} ✕</span>`
+      ).join('');
+      window._filterTagClears = tags.map(t => t.clear);
+    }
+
+    function filterTagClicked(i) { window._filterTagClears[i](); }
+
+    function clearAllFilters() {
+      document.querySelectorAll('#filter-type input, [data-filter="occasion"]').forEach(i => i.checked = false);
+      activeColors = [];
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      maxPrice = 20000;
+      document.getElementById('max-price').value = 20000;
+      document.getElementById('price-display').textContent = 'Up to ₹20,000';
+      document.getElementById('sort-select').value = 'default';
+      filteredProducts = [...products];
+      applyFilters();
+    }
+
+    // URL params for type/occasion pre-selection
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type')) {
+      const cb = document.querySelector(`#filter-type input[value="${params.get('type')}"]`);
+      if (cb) cb.checked = true;
+    }
+    if (params.get('occasion')) {
+      const cb = document.querySelector(`[data-filter="occasion"][value="${params.get('occasion')}"]`);
+      if (cb) cb.checked = true;
+    }
+
+    applyFilters();
+  </script>
+</body>
+</html>

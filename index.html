@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Women – Premium Indian Saree Shop | Draped in Tradition</title>
+  <meta name="description" content="Go Women is India's premium destination for authentic handwoven sarees – Banarasi, Kanjivaram, Chanderi, Georgette, Tussar and more. Shop 500+ sarees online with free shipping above ₹999.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🚚 <span>Free Shipping</span> above ₹999 &nbsp;|&nbsp; 🎁 Use code <span>GOWOMEN10</span> for 10% off &nbsp;|&nbsp; 🇮🇳 Pan-India Delivery
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Go Women Logo">
+      <div class="brand-name">Go <span>Women</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-search-btn" title="Search" onclick="document.getElementById('search-overlay').classList.toggle('active')">🔍</button>
+      <button class="nav-wishlist-btn" title="Wishlist">🤍</button>
+      <a href="cart.html" class="cart-btn">
+        🛒 Cart <span class="cart-badge">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-inner">
+      <button class="search-close" onclick="document.getElementById('search-overlay').classList.remove('active')">✕</button>
+      <h3>Search Sarees</h3>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search by type, color, occasion..." oninput="handleSearch(this.value)">
+        <span>🔍</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-bg">
+      <img src="images/hero.png" alt="Go Women Hero – Premium Sarees" id="hero-img">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag script reveal">Authentic · Handwoven · Premium</p>
+      <h1 class="hero-title reveal">Draped in <span>Tradition</span>,<br>Styled for <span>Today</span></h1>
+      <p class="hero-subtitle reveal">Discover India's finest handwoven sarees — from the looms of Banaras, Kanjivaram, Chanderi and beyond. Every saree tells a story of love, craft and culture.</p>
+      <div class="hero-actions reveal">
+        <a href="collections.html" class="btn-gold">Shop Collections ✨</a>
+        <a href="about.html" class="btn-outline-white">Our Story →</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hero-stat"><span>500+</span><p>Sarees</p></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span>50k+</span><p>Happy Women</p></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span>8+</span><p>Weave Styles</p></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span>15+</span><p>Years of Craft</p></div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator">
+        <span></span>
+      </div>
+      <p>Scroll to explore</p>
+    </div>
+  </section>
+
+  <!-- SHOP BY CATEGORY -->
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Explore Our Range</p>
+        <h2 class="section-title">Shop by <span>Category</span></h2>
+        <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+        <p class="section-subtitle">From bridal silks to everyday cottons — find the perfect saree for every occasion.</p>
+      </div>
+      <div class="categories-grid">
+        <a href="collections.html?type=Banarasi" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#5C0000,#8B0000);">
+            <span>🥻</span>
+          </div>
+          <div class="category-label">
+            <h4>Banarasi</h4>
+            <span>Silk · Zari · Brocade</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Kanjivaram" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#0D1B5C,#1A2E8B);">
+            <span>🪡</span>
+          </div>
+          <div class="category-label">
+            <h4>Kanjivaram</h4>
+            <span>Pure Silk · Temple Motifs</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Chanderi" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#1B5C2A,#2E7D45);">
+            <span>✨</span>
+          </div>
+          <div class="category-label">
+            <h4>Chanderi</h4>
+            <span>Cotton Silk · Light Weight</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Georgette" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#7D1B4E,#C2185B);">
+            <span>🌸</span>
+          </div>
+          <div class="category-label">
+            <h4>Georgette</h4>
+            <span>Embroidered · Flowing</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Cotton" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#4E3B1B,#8D6E30);">
+            <span>🌾</span>
+          </div>
+          <div class="category-label">
+            <h4>Cotton</h4>
+            <span>Handloom · Everyday</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Silk" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#1B4E4E,#1B7A7A);">
+            <span>💎</span>
+          </div>
+          <div class="category-label">
+            <h4>Pure Silk</h4>
+            <span>Luxury · Heirloom Quality</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Net" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#3D1B5C,#6A1B9A);">
+            <span>💜</span>
+          </div>
+          <div class="category-label">
+            <h4>Net Sarees</h4>
+            <span>Embellished · Party Wear</span>
+          </div>
+        </a>
+        <a href="collections.html?type=Tussar" class="category-card reveal">
+          <div class="category-card-img" style="background: linear-gradient(135deg,#5C4A1B,#A07830);">
+            <span>🌿</span>
+          </div>
+          <div class="category-label">
+            <h4>Tussar</h4>
+            <span>Raw Silk · Block Print</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section new-arrivals-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Fresh from the Loom</p>
+        <h2 class="section-title">New <span>Arrivals</span></h2>
+        <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+        <p class="section-subtitle">The latest additions to our collection, freshly handwoven by master artisans.</p>
+      </div>
+      <div class="products-grid" id="new-arrivals-grid"></div>
+      <div class="section-footer">
+        <a href="collections.html" class="btn-outline">View All New Arrivals →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section bestsellers-section paisley-bg">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Customer Favourites</p>
+        <h2 class="section-title">Best <span>Sellers</span></h2>
+        <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+        <p class="section-subtitle">The most loved sarees in our collection — chosen by thousands of women across India.</p>
+      </div>
+      <div class="products-grid" id="bestsellers-grid"></div>
+      <div class="section-footer">
+        <a href="collections.html" class="btn-primary">Shop All Bestsellers 🔥</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FESTIVAL SPECIAL BANNER -->
+  <section class="festival-banner-section reveal">
+    <div class="festival-banner">
+      <img src="images/festival.png" alt="Festival & Wedding Collection">
+      <div class="festival-overlay">
+        <div class="festival-content">
+          <p class="festival-tag script">Special Collection</p>
+          <h2>Wedding & <span>Festival</span><br>Sarees 2025</h2>
+          <p>Make every celebration unforgettable. Curated bridal and festive sarees for the most important moments of your life.</p>
+          <div class="festival-actions">
+            <a href="collections.html?occasion=Wedding" class="btn-gold">Shop Wedding 💍</a>
+            <a href="collections.html?occasion=Festival" class="btn-outline-white">Shop Festival 🪔</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section why-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">The Go Women Promise</p>
+        <h2 class="section-title">Why Choose <span>Us</span></h2>
+        <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🤝</div>
+          <h4>Authentic Handwoven</h4>
+          <p>Every saree is directly sourced from master weavers across India. 100% authentic craftsmanship guaranteed.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🚚</div>
+          <h4>Free Pan-India Shipping</h4>
+          <p>Free delivery on orders above ₹999. Express delivery available to 28,000+ pincodes across India.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔄</div>
+          <h4>Easy 7-Day Returns</h4>
+          <p>Not satisfied? Return within 7 days for a full refund. No questions asked, hassle-free process.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📦</div>
+          <h4>Premium Packaging</h4>
+          <p>Every saree arrives in a luxury gift-ready box with tissue paper and a handwritten note of care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTISAN STORIES -->
+  <section class="section artisan-section">
+    <div class="container">
+      <div class="artisan-inner">
+        <div class="artisan-img reveal-left">
+          <img src="images/artisan.png" alt="Master Saree Weaver Artisan">
+          <div class="artisan-badge">
+            <span>🏆</span>
+            <div>
+              <strong>50+ Years</strong>
+              <p>of Weaving Mastery</p>
+            </div>
+          </div>
+        </div>
+        <div class="artisan-content reveal-right">
+          <p class="section-tag">Behind Every Saree</p>
+          <h2 class="section-title">Artisan <span>Stories</span></h2>
+          <div class="section-divider" style="justify-content: flex-start; margin-left: 0;">
+            <div class="line"></div><div class="diamond"></div><div class="line"></div>
+          </div>
+          <p class="artisan-text">Each Go Women saree is the result of weeks — sometimes months — of painstaking handcraft. Our weavers are the last custodians of ancient techniques passed down through generations.</p>
+          <p class="artisan-text">From the silk-weavers of Varanasi to the cotton artisans of Maheshwar, we work directly with over 200 weaver families across 12 Indian states.</p>
+          <div class="artisan-stats">
+            <div class="a-stat">
+              <strong>200+</strong>
+              <span>Weaver Families</span>
+            </div>
+            <div class="a-stat">
+              <strong>12</strong>
+              <span>Indian States</span>
+            </div>
+            <div class="a-stat">
+              <strong>100%</strong>
+              <span>Fair Trade</span>
+            </div>
+          </div>
+          <a href="about.html" class="btn-primary" style="margin-top: 32px;">Read Our Story →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section paisley-bg">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">50,000+ Happy Customers</p>
+        <h2 class="section-title">What Our <span>Customers Say</span></h2>
+        <div class="section-divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <p class="testimonial-text">The Banarasi saree I ordered for my daughter's wedding was absolutely breathtaking. The zari work is exquisite and the colour is exactly as shown. Go Women truly delivers luxury!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div class="author-info">
+              <h5>Priya Sharma</h5>
+              <span>⭐⭐⭐⭐⭐ · Delhi</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-text">Ordered 3 Kanjivaram sarees for Pongal. The quality is unmatched! Pure silk, rich colours, and the packaging was so luxurious. Delivered in 2 days to Chennai. Very happy!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">L</div>
+            <div class="author-info">
+              <h5>Lakshmi Rajan</h5>
+              <span>⭐⭐⭐⭐⭐ · Chennai</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <p class="testimonial-text">The Chanderi saree is so light and elegant — perfect for office wear. Love that Go Women supports local artisans. I can feel the care in every thread. Will definitely shop again!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <h5>Ananya Verma</h5>
+              <span>⭐⭐⭐⭐⭐ · Mumbai</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <p class="section-tag">Stay in the Loop</p>
+      <h2 class="section-title" style="color:var(--white)">Get Exclusive <span style="color:var(--gold)">Offers</span></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.65)">Subscribe for early access to new arrivals, festive sales, and artisan stories.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="Enter your email address..." required>
+        <button type="submit" onclick="handleNewsletterSubmit()">Subscribe ✨</button>
+      </form>
+      <p class="newsletter-note">🔒 No spam ever. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="images/logo.png" alt="Go Women Logo">
+          <div class="brand-name" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);">Go <span style="color:var(--gold)">Women</span></div>
+        </div>
+        <p>India's premium destination for authentic handwoven sarees. Celebrating the art of Indian textiles, one saree at a time.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" title="Instagram">📷</a>
+          <a href="#" class="social-icon" title="Facebook">📘</a>
+          <a href="#" class="social-icon" title="Pinterest">📌</a>
+          <a href="#" class="social-icon" title="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="collections.html?type=Banarasi">Banarasi Sarees</a></li>
+          <li><a href="collections.html?type=Kanjivaram">Kanjivaram Sarees</a></li>
+          <li><a href="collections.html?type=Chanderi">Chanderi Sarees</a></li>
+          <li><a href="collections.html?type=Georgette">Georgette Sarees</a></li>
+          <li><a href="collections.html?type=Cotton">Cotton Sarees</a></li>
+          <li><a href="collections.html?type=Net">Net Sarees</a></li>
+          <li><a href="collections.html?type=Tussar">Tussar Sarees</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Care Instructions</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><span class="icon">📍</span><span>Go Women, 42 Silk Market Road, Varanasi, UP 221001</span></li>
+          <li><span class="icon">📞</span><span>+91 98765 43210</span></li>
+          <li><span class="icon">✉️</span><span>hello@gowomen.in</span></li>
+          <li><span class="icon">🕐</span><span>Mon–Sat: 10am – 7pm IST</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Go Women</span>. All rights reserved. Made with ❤️ in India.</p>
+      <div class="payment-icons">
+        <span class="payment-icon">UPI</span>
+        <span class="payment-icon">NetBanking</span>
+        <span class="payment-icon">Cards</span>
+        <span class="payment-icon">COD</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Populate New Arrivals (badge = 'new')
+    const newArrivals = products.filter(p => p.badge === 'new').slice(0, 4);
+    document.getElementById('new-arrivals-grid').innerHTML = newArrivals.map(p => productCardHTML(p)).join('');
+
+    // Populate Best Sellers
+    const bestSellers = products.filter(p => p.badge === 'bestseller').slice(0, 4);
+    document.getElementById('bestsellers-grid').innerHTML = bestSellers.map(p => productCardHTML(p)).join('');
+
+    initWishlistBtns();
+    initScrollReveal();
+
+    // Search
+    function handleSearch(q) {
+      const res = document.getElementById('search-results');
+      if (!q.trim()) { res.innerHTML = ''; return; }
+      const matches = products.filter(p =>
+        p.name.toLowerCase().includes(q.toLowerCase()) ||
+        p.type.toLowerCase().includes(q.toLowerCase()) ||
+        p.occasion.toLowerCase().includes(q.toLowerCase())
+      ).slice(0, 6);
+      res.innerHTML = matches.length
+        ? matches.map(p => `<a href="product.html?id=${p.id}" class="search-result-item">
+            <img src="${p.image}" alt="${p.name}">
+            <div><strong>${p.name}</strong><span>${p.type} · ₹${p.price.toLocaleString('en-IN')}</span></div>
+          </a>`).join('')
+        : '<p class="no-results">No sarees found. Try a different search.</p>';
+    }
+
+    function handleNewsletterSubmit() {
+      showToast('🎉 Thank you for subscribing to Go Women!');
+    }
+
+    // Parallax hero
+    window.addEventListener('scroll', () => {
+      const hero = document.querySelector('.hero-bg img');
+      if (hero) hero.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+    });
+  </script>
+</body>
+</html>
